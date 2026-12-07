@@ -39,7 +39,7 @@ python3 -m http.server 8000
 | `index.html` | The viewer (UI + three.js scene) |
 | `occt-worker.js` | Web Worker that reads STEP / IGES / BREP |
 | `occt-import-js.js`, `occt-import-js.wasm` | OpenCascade compiled to WebAssembly ([occt-import-js](https://github.com/kovacsv/occt-import-js) 0.0.23) |
-| `licenses/` | Licenses for the bundled libraries |
+| `OpenCascade-LICENSE.txt`, `occt-import-js-LICENSE.txt` | Licenses for the bundled libraries |
 
 three.js 0.160.0 is loaded from the jsDelivr CDN.
 
@@ -52,5 +52,5 @@ three.js 0.160.0 is loaded from the jsDelivr CDN.
 
 ## Third-party licenses
 
-- [occt-import-js](https://github.com/kovacsv/occt-import-js) and [Open CASCADE Technology](https://dev.opencascade.org/) are licensed under the GNU LGPL 2.1. They're included unmodified, and their license texts are in `licenses/`.
+- [occt-import-js](https://github.com/kovacsv/occt-import-js) and [Open CASCADE Technology](https://dev.opencascade.org/) are licensed under the GNU LGPL 2.1. They're included unmodified, and their license texts are in `OpenCascade-LICENSE.txt` and `occt-import-js-LICENSE.txt`.
 - [three.js](https://threejs.org/) is MIT licensed.
