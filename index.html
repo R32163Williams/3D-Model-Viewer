@@ -240,7 +240,7 @@ async function openFile(f){
       const g=await new Promise((res,rej)=>new GLTFLoader().parse(buf,'',res,rej));
       obj=fromGltf(g);unitScale=1000;colored=!!(g.parser.json.materials&&g.parser.json.materials.length);
     }else if(fmt==='stl'){
-      const geo=new STLLoader().parse(buf);const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:geo.hasColors?0xffffff:0x9aa3ad,vertexColors:!!geo.hasColors}));
+      const geo=new STLLoader().parse(buf);geo.computeVertexNormals();const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:geo.hasColors?0xffffff:0x9aa3ad,vertexColors:!!geo.hasColors}));
       m.name=f.name.replace(/\.[^.]+$/,'');m.userData.node=true;obj=new THREE.Group();obj.add(m);colored=!!geo.hasColors;
     }else{
       obj=new OBJLoader().parse(new TextDecoder().decode(buf));obj.traverse(o=>{if(o!==obj&&(o.isMesh||o.isGroup))o.userData.node=true;});colored=false;
